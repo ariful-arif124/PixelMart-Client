@@ -10,7 +10,7 @@ export function Loading(){return <div className="state"><LoaderCircle className=
 export function Empty({title="Nothing here yet",description="Check back soon.",action}:{title?:string;description?:string;action?:React.ReactNode}){return <div className="state"><PackageOpen size={32}/><h3>{title}</h3><p>{description}</p>{action}</div>}
 export function ErrorState({message}:{message:string}){return <div className="error"><AlertCircle size={18}/>{message}</div>}
 export function Badge({value}:{value:string}){return <span className={"badge "+String(value).toLowerCase()}>{value||"—"}</span>}
-export function Picture({src,alt,className=""}:{src?:string;alt:string;className?:string}){const [bad,setBad]=useState(false);return src&&!bad?<img src={src} alt={alt} className={className} onError={()=>setBad(true)}/>:<div className={"picture-placeholder "+className}><ImageOff size={25}/></div>}
+export function Picture({src,alt,className=""}:{src?:string;alt:string;className?:string}){const [badSrc,setBadSrc]=useState<string|null>(null);return src&&src!==badSrc?<img key={src} src={src} alt={alt} className={className} referrerPolicy="no-referrer" onError={()=>setBadSrc(src)}/>:<div className={"picture-placeholder "+className}><ImageOff size={25}/></div>}
 export function ProductCard({p,onSave,onCompare}:{p:any;onSave?:(p:any)=>void;onCompare?:(p:any)=>void}){
  return <motion.article layout initial={{opacity:0,y:12}} whileInView={{opacity:1,y:0}} viewport={{once:true}} whileHover={{y:-5}} className="product-card">
  <Link className="product-image" href={"/products/"+productId(p)}><Picture src={p.thumbnail} alt={p.name}/><span className="file-label">{p.fileType||"Digital"}</span></Link>
