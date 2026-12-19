@@ -32,7 +32,7 @@ export default function NotFound() {
             Back to Home
           </Link>
 
-          <Link href="/products" className={styles.secondary}>
+          <Link href="/explore" className={styles.secondary}>
             Explore Products
             <ArrowUpRight size={18} />
           </Link>
