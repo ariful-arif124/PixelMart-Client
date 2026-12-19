@@ -5,3 +5,5 @@ out
 !.env.example
 *.log
 next-env.d.ts
+
+*.tsbuildinfo
